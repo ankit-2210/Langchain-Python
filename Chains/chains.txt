@@ -1,0 +1,53 @@
+LangChain – LLM Application
+
+LLM Application Flow
+
+Input → PromptTemplate → LLM → Output Parser → Final Output
+
+PromptTemplate → invoke()
+
+1. Simple Chain
+
+    Flow: Input → PromptTemplate → LLM → Output
+
+    a. Single prompt.
+    b. Single LLM call.
+    c. Generates final output.
+
+2. Sequential Chain
+
+    Flow: Topic → LLM → Report → LLM → Summary
+
+    a. First LLM generates a detailed report.
+    b. The generated report is passed to the second LLM.
+    c. Second LLM generates a summary.
+
+3. Parallel Chain
+
+    Flow: Input Text → Multiple LLM Chains → Multiple Outputs
+
+    Example:
+    a. LLM 1 → Study Notes
+    b. LLM 2 → Quiz Questions
+
+    Both chains receive the same input and execute independently.
+
+4. Conditional Chain
+
+    Flow: Input → Condition → Select Chain → Output
+
+    Example:
+    a. If input contains Java → Java Chain
+    b. If input contains Python → Python Chain
+    c. Otherwise → General Chain
+
+    Uses RunnableBranch to select a chain based on conditions.
+
+
+Important LangChain Concepts: 
+1. PromptTemplate – Creates prompts dynamically.
+2. invoke() – Executes a chain.
+3. StrOutputParser – Converts model output into a string.
+4. RunnableSequence – Executes steps sequentially.
+5. RunnableParallel – Executes multiple chains in parallel.
+6. RunnableBranch – Selects a chain based on conditions.
