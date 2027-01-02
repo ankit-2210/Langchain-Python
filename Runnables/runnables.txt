@@ -1,0 +1,48 @@
+1. unit of work
+-> input
+-> process
+-> output
+
+2. common interface
+-> invoke()
+-> batch()
+-> stream()
+
+3. connect
+
+
+a. RunnableLambda
+Converts a normal Python function into a Runnable.
+Example: Convert text into uppercase.
+
+b. RunnableSequence
+Executes multiple Runnables sequentially.
+Example: Text → Uppercase → Add message.
+
+c. RunnableParallel
+Executes multiple Runnables using the same input.
+Example: Generate uppercase and lowercase text simultaneously.
+
+d. RunnablePassthrough
+Passes the original input without changing it.
+
+e. RunnableBranch
+Executes a particular Runnable depending on a condition.
+
+f. RunnableMap
+Runs multiple operations on the same input and returns a dictionary. It is an alias of RunnableParallel.
+
+g. RunnableWithFallbacks
+If the primary Runnable fails, it tries the fallback Runnable.
+
+
+
+   Runnable	                 Purpose
+RunnableLambda	        Wraps Python functions
+RunnableSequence	    Sequential execution
+RunnableParallel	    Parallel execution
+RunnablePassthrough	    Passes input unchanged
+RunnableBranch	        Conditional execution
+RunnableMap	            Dictionary of parallel operations
+RunnableWithFallbacks	Fallback on failure
+
